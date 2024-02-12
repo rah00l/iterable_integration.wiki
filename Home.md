@@ -10,6 +10,26 @@ The Iterable Integration application serves as a mock for the Iterable API, allo
 
 All source code and assets for the Iterable Integration application can be found in the GitHub repository: [Iterable Integration Repository](https://github.com/rah00l/iterable_integration)
 
+## Over-the-Wire Mocks
+
+The Iterable Integration application includes over-the-wire mocks for interactions with the Iterable.com API. These mocks simulate various scenarios such as successful event tracking, invalid parameters, invalid API keys, etc.
+
+## During the implementation of the solution, several trade-offs and decisions were made:
+
+- **Use of Rack Middleware**: The decision to implement a Rack middleware for the fake API server was made to intercept requests from the controllers and generate fake responses. This approach allows for consistent behavior and faster development cycles.
+
+- **Handling of API Responses**: The fake API server mimics the behavior of the real Iterable API closely, providing responses that simulate various scenarios. This ensures that the application behaves as expected under different conditions.
+
+To achieve this, the following endpoints were utilized to mimic the behavior of the real Iterable API:
+
+- **Event Tracking Endpoint**: [https://api.iterable.com/api/events/track](https://api.iterable.com/api/docs#events_track)
+  - This endpoint is used to track events within the application. The fake API server responds to requests made to this endpoint, simulating successful event tracking and handling various scenarios such as invalid parameters or unauthorized requests.
+
+- **Email Targeting Endpoint**: [https://api.iterable.com/api/email/target](https://api.iterable.com/api/docs#email_target)
+  - This endpoint is utilized for sending email notifications. The fake API server generates responses for requests made to this endpoint, simulating successful email notifications and handling scenarios like failed email delivery.
+
+By leveraging these endpoints and simulating their behavior within the fake API server, the application can effectively interact with the Iterable API without making actual requests to the Iterable servers.
+
 ## Setup Instructions
 
 To set up and run the application, follow these steps:
@@ -97,27 +117,6 @@ curl -X POST \
     "apiKey": "invalid_api_key"
   }'
 ```
-
-
-## Over-the-Wire Mocks
-
-The Iterable Integration application includes over-the-wire mocks for interactions with the Iterable.com API. These mocks simulate various scenarios such as successful event tracking, invalid parameters, invalid API keys, etc.
-
-During the implementation of the solution, several trade-offs and decisions were made:
-
-- **Use of Rack Middleware**: The decision to implement a Rack middleware for the fake API server was made to intercept requests from the controllers and generate fake responses. This approach allows for consistent behavior and faster development cycles.
-
-- **Handling of API Responses**: The fake API server mimics the behavior of the real Iterable API closely, providing responses that simulate various scenarios. This ensures that the application behaves as expected under different conditions.
-
-To achieve this, the following endpoints were utilized to mimic the behavior of the real Iterable API:
-
-- **Event Tracking Endpoint**: [https://api.iterable.com/api/events/track](https://api.iterable.com/api/docs#events_track)
-  - This endpoint is used to track events within the application. The fake API server responds to requests made to this endpoint, simulating successful event tracking and handling various scenarios such as invalid parameters or unauthorized requests.
-
-- **Email Targeting Endpoint**: [https://api.iterable.com/api/email/target](https://api.iterable.com/api/docs#email_target)
-  - This endpoint is utilized for sending email notifications. The fake API server generates responses for requests made to this endpoint, simulating successful email notifications and handling scenarios like failed email delivery.
-
-By leveraging these endpoints and simulating their behavior within the fake API server, the application can effectively interact with the Iterable API without making actual requests to the Iterable servers.
 
 ## Additional Documentation
 
